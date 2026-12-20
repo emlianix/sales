@@ -97,7 +97,6 @@ def main():
     start_app()
     receipts = get_receipts()
     total_sum = sum(receipts)
-    total_comm = 0
 
     # Apply the general rule: >= 600
     if total_sum >= TARGET:
