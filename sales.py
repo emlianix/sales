@@ -20,11 +20,12 @@ COMMISSION_TIERS = [
 ]
 
 
-# 🔶 Program menu
+# Program menu
 def start_app():
     print()
     print(' /\\_/\\  ', '( o.o )', ' > ^ < ', sep='\n')
     print()
+
 
 # 🔶 Check if receipts input is correct
 def get_receipts() -> list[int]:
@@ -63,7 +64,7 @@ def calc_receipt_comm(receipt: int) -> int:
 
     return TARGET_COMM  # in case an individual receipt is >= 600
 
-
+# 🔶 Calculation of the sum of single receipts
 def calc_total_receipt_comm(receipts: list[int]) -> int:
     total_comm = 0
 
@@ -78,7 +79,7 @@ def calc_foreign_comm(total: int) -> int:
     foreign_comm = total * FOREIGN_RATE
     return floor(foreign_comm + 0.5)
 
-
+# 🔶 Single receipts result output
 def display_receipt_comm(receipts: list[int], total_comm: int, total_sum: int) -> int:
     print()
     
@@ -127,7 +128,6 @@ def main():
         print(f"💲 Total amount: ${total_sum_f}")
         print(f"💲 Commission (3% of the amount): ${total_comm_f}")
 
-	# FIXME this output doesn't work
     if total_comm > 0 and total_comm_f > 0:
         print()
         print(f"💲 Total: ${total_comm + total_comm_f}")
