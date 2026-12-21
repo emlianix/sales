@@ -32,17 +32,17 @@ def get_receipts() -> list[int]:
     while True:
         try:
             receipts = [int(x) for x in input(
-                "🔅 Enter the receipt amounts, separated by spaces: ").split()]
+                '🔅 Enter the receipt amounts, separated by spaces: ').split()]
         except ValueError:
-            print("Invalid amount!")
+            print('Invalid amount!')
             continue
         
         if not receipts:
-            print("Empty input!")
+            print('Empty input!')
             continue
         
         if any(x <= 0 for x in receipts):
-            print("Receipt cannot be 0 or negative!")
+            print('Receipt cannot be 0 or negative!')
             continue
         
         return receipts
@@ -85,10 +85,10 @@ def display_receipt_comm(receipts: list[int], total_comm: int, total_sum: int) -
     
     for i, receipt in enumerate(receipts, start=1):
         comm = calc_receipt_comm(receipt)
-        print(f"Receipt {i}: {receipt} → commission ${comm}")
+        print(f'Receipt {i}: {receipt} → commission ${comm}')
 
-    print(f"\n💲 Total amount: ${total_sum}")
-    print(f"💲 Total commission: ${total_comm}")
+    print(f'\n💲 Total amount: ${total_sum}')
+    print(f'💲 Total commission: ${total_comm}')
     return total_comm
     
 
@@ -101,8 +101,8 @@ def main():
     # Apply the general rule: >= 600
     if total_sum >= TARGET:
         total_comm, add_blocks = calc_total_sales_comm(total_sum)
-        print(f"💲 Total amount: ${total_sum}")
-        print(f"💲 Total commission: $15 + $3 x {add_blocks} → ${total_comm}")
+        print(f'💲 Total amount: ${total_sum}')
+        print(f'💲 Total commission: $15 + $3 x {add_blocks} → ${total_comm}')
     # Calculate the commission separately for each receipt
     else:
         total_comm = calc_total_receipt_comm(receipts)
@@ -111,30 +111,30 @@ def main():
     # Foreigners
     print()
     while True:
-        foreign = input("🔅 Is there a commission for foreigners? y/n ").strip().lower()
-        if foreign not in ("y", "n"):
-            print("Invalid input!")
+        foreign = input('🔅 Is there a commission for foreigners? y/n ').strip().lower()
+        if foreign not in ('y', 'n'):
+            print('Invalid input!')
             continue
         break
     
     total_comm_f = 0
-    if foreign == "y":
+    if foreign == 'y':
         print()
         receipts_f = get_receipts()
         total_sum_f = sum(receipts_f)
         total_comm_f = calc_foreign_comm(total_sum_f)
         print()
-        print(f"💲 Total amount: ${total_sum_f}")
-        print(f"💲 Commission (3% of the amount): ${total_comm_f}")
+        print(f'💲 Total amount: ${total_sum_f}')
+        print(f'💲 Commission (3% of the amount): ${total_comm_f}')
 
     if total_comm > 0 and total_comm_f > 0:
         print()
-        print(f"💲 Total: ${total_comm + total_comm_f}")
+        print(f'💲 Total: ${total_comm + total_comm_f}')
 
     print()
-    print(" 💰" * 3)
+    print(' 💰' * 3)
 
 
 # Entry point
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

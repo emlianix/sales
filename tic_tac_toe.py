@@ -1,12 +1,13 @@
-from random import choice, randint
-import time
 import os
+import time
+from random import choice, randint
 
-emojis = {0: '⬜', 1: '❌', 2: '⭕'}
+EMOJI = {0: '⬜', 1: '❌', 2: '⭕'}
+
 
 def show_field(field):
     for row in field:
-        print(''.join(emojis[cell] for cell in row))
+        print(''.join(EMOJI[cell] for cell in row))
 
 def ask_for_game(first_time=True):
     if first_time:
