@@ -1,43 +1,90 @@
-![Projects banner](graphics/3-terminal.png)
+# Sales Commission Calculator
 
-# 🐍 my_python_projects
+A simple bilingual sales commission calculator built with Python and Streamlit.
 
-My first public repo: a collection of small Python projects I build while learning the language. Some are for fun, one solves a real task from my job.
+The application calculates sales commissions based on individual receipts, total sales, and foreign customer sales.
 
-## 📂 Projects
+## Features
 
-| File | What it does |
-|------|--------------|
-| `tic_tac_toe.py` | Classic Tic-Tac-Toe in Python. |
-| `sales.py` & `sales_ru.py`| Calculates sales commission. I use it at work. |
-| `text_rpg.py` | Small text-based RPG game |
+- **Bilingual interface:** English and Russian.
+- **Individual receipt calculations:** Calculates commission for each receipt.
+- **Sales target calculations:** Calculates additional commission when total sales reach $600 or more.
+- **Foreign sales commission:** Calculates a 3% commission on foreign sales.
+- **Automatic calculations:** Displays individual commissions, subtotals, and the final commission.
 
-## ▶️ How to run
+## Commission Rules
 
-You need Python 3 installed.
+### Regular Sales
 
-```bash
-git clone https://gitlab.com/emlianix-dev/my_python_projects.git
-cd my_python_projects
-python tic_tac_toe.py
+- Individual receipts have commission rates based on predefined sales thresholds.
+- Reaching $600 in total sales earns a $15 commission.
+- Every additional $140 earns another $3 commission.
+
+### Foreign Sales
+
+- Foreign sales earn a 3% commission on the total amount.
+- The result is rounded to the nearest whole dollar.
+
+## Technologies
+
+- Python
+- Streamlit
+
+## Project Structure
+
+```text
+sales-commission-calculator/
+│
+├── app.py
+├── calculator.py
+├── parse_receipts.py
+├── requirements.txt
+│
+└── translations/
+    ├── __init__.py
+    ├── en.py
+    └── ru.py
 ```
 
-Replace the file name with any script from the table.
+## Installation and Usage
 
-## 🎯 What I'm practicing
+1. Clone the repository:
 
-- Variables, loops, conditions, functions
-- Working with user input
-- Game logic and program structure
-- Turning a real work task into code
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/sales-commission-calculator.git
+   ```
 
-## 🗺️ Plans
+2. Navigate to the project directory:
 
-- [ ] Add comments and docstrings to every script
-- [ ] Improve the games (better UI, replay option)
-- [ ] Add screenshots or demo output
-<!--- [ ] Move finished experiments from `temp/` into their own files-->
+   ```bash
+   cd sales-commission-calculator
+   ```
 
-## 📝 Notes
+3. Create and activate a virtual environment:
 
-This is a learning repo, so the code is not perfect. Suggestions and tips are welcome!
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
+
+4. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Run the application:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+## Deployment
+
+The application can be deployed using [Streamlit Community Cloud](https://share.streamlit.io/).
+
+Connect your GitHub repository, select `app.py` as the application entry point, and deploy.
+
+---
+
+**Built with Python and Streamlit.**

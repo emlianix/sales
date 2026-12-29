@@ -1,0 +1,105 @@
+import streamlit as st
+from calculator import (
+    calc_foreign_comm,
+    calc_receipt_comm,
+    calc_total_receipt_comm,
+    calc_total_sales_comm,
+)
+from parse_receipts import parse_receipts
+from translations import en, ru
+
+# Language selection
+LANGUAGES = {
+    'English': en.TEXT,
+    'Русский': ru.TEXT,
+}
+
+language = st.selectbox(
+    'Language / Язык',
+    options=LANGUAGES.keys()
+)
+
+text = LANGUAGES[language]
+
+# Foreign commission option
+foreign_enabled = st.checkbox(text['is_foreign'])
+
+# Sales form
+with st.form('sales_form'):
+    receipts_input = st.text_input(
+        f'🔅 {text['enter']}',
+        key='regular_receipts'
+    )
+
+    foreign_input = ''
+
+    if foreign_enabled:
+        foreign_input = st.text_input(
+            f'🔅 {text['enter']}',
+            key='foreign_receipts'
+        )
+
+    submitted = st.form_submit_button(text['calc'])
+
+
+# Process submitted receipts
+if submitted:
+    receipts = parse_receipts(receipts_input)
+    receipts_f = parse_receipts(foreign_input) if foreign_enabled else []
+
+    # Validate inputs
+    if receipts is None or receipts_f is None:
+        st.error(text['invalid'])
+    else:
+        total_comm = 0
+        total_comm_f = 0
+
+        # Regular commission
+        if receipts:
+            total_sum = sum(receipts)
+
+            st.subheader(text['comm_title'])
+
+            if total_sum >= 600:
+                total_comm, add_blocks = calc_total_sales_comm(total_sum)
+
+                st.write(f'💲 {text['total_am']} ${total_sum}')
+                st.write(
+                    f'💲 {text['total_comm']} '
+                    f'$15 + $3 × {add_blocks} → ${total_comm}'
+                )
+
+            else:
+                total_comm = calc_total_receipt_comm(receipts)
+
+                for i, receipt in enumerate(receipts, start=1):
+                    comm = calc_receipt_comm(receipt)
+
+                    st.write(
+                        f'{text['receipt']} {i}: '
+                        f'${receipt} → {text['comm']} ${comm}'
+                    )
+
+                st.write(f'💲 {text['total_am']} ${total_sum}')
+                st.write(f'💲 {text['total_comm']} ${total_comm}')
+
+        # Foreign commission
+        if receipts_f:
+            total_sum_f = sum(receipts_f)
+            total_comm_f = calc_foreign_comm(total_sum_f)
+
+            st.divider()
+            st.subheader(text['comm_3'])
+
+            st.write(f'💲 {text['total_am']} ${total_sum_f}')
+            st.write(f'💲 {text['comm_3']} ${total_comm_f}')
+
+        # Final commission
+        st.divider()
+        st.subheader(
+            f'💲 {text['total']} '
+            f'${total_comm + total_comm_f}'
+        )
+
+        st.divider()
+        st.subheader('💰 ' * 3)

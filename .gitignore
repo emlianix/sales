@@ -1,4 +1,6 @@
 __pycache__/
+.venv/
+*.pyc
 # Default ignored files
 /shelf/
 /workspace.xml
