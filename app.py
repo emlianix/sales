@@ -1,4 +1,5 @@
 import streamlit as st
+
 from calculator import (
     calc_foreign_comm,
     calc_receipt_comm,

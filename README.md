@@ -1,3 +1,5 @@
+![Projects banner](graphics/3-terminal.png)
+
 # Sales Commission Calculator
 
 A simple bilingual sales commission calculator built with Python and Streamlit.
