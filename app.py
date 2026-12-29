@@ -15,6 +15,15 @@ LANGUAGES = {
     'Русский': ru.TEXT,
 }
 
+st.code(
+    r"""
+ /\_/\
+( o.o )
+ > ^ <
+""",
+    language=None
+)
+
 language = st.selectbox(
     'Language / Язык',
     options=LANGUAGES.keys()
