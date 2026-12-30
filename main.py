@@ -36,7 +36,6 @@ def display_receipt_comm(
     total_sum: int,
     text: dict
 ) -> int:
-
     print()
     for i, receipt in enumerate(receipts, start=1):
         comm = calc_receipt_comm(receipt)
@@ -44,12 +43,14 @@ def display_receipt_comm(
 
     print(f'\n💲 {text['total_am']} ${total_sum}')
     print(f'💲 {text['total_comm']} ${total_comm}')
+    print(f'💲 {text['need']} ${TARGET - total_sum} ❗')
     return total_comm
     
 
 # Main Program
 def main():
     text = select_language()
+    print()
     receipts_input = input(f'🔅 {text['enter']} ')
     receipts = parse_receipts(receipts_input)
 

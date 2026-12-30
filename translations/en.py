@@ -13,4 +13,5 @@ TEXT = {
     'comm_3': 'Commission 3%:',
     'total': 'Total:',
     'calc': 'Calculate',
+    'need': 'Needed to target:'
 }

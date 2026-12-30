@@ -1,6 +1,7 @@
 import streamlit as st
 
 from calculator import (
+    TARGET,
     calc_foreign_comm,
     calc_receipt_comm,
     calc_total_receipt_comm,
@@ -26,7 +27,8 @@ st.code(
 
 language = st.selectbox(
     'Language / Язык',
-    options=LANGUAGES.keys()
+    options=LANGUAGES.keys(),
+    index=1
 )
 
 text = LANGUAGES[language]
@@ -70,7 +72,7 @@ if submitted:
 
             st.subheader(text['comm_title'])
 
-            if total_sum >= 600:
+            if total_sum >= TARGET:
                 total_comm, add_blocks = calc_total_sales_comm(total_sum)
 
                 st.write(f'💲 {text['total_am']} ${total_sum}')
@@ -92,6 +94,7 @@ if submitted:
 
                 st.write(f'💲 {text['total_am']} ${total_sum}')
                 st.write(f'💲 {text['total_comm']} ${total_comm}')
+                st.write(f'💲 {text['need']} ${TARGET - total_sum} ❗')
 
         # Foreign commission
         if receipts_f:
