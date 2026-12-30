@@ -15,4 +15,6 @@ TEXT = {
     'calc': 'Calculate',
     'need': 'Needed to target:',
     'target_reached': 'Target reached!',
+    'progress': 'Progress',
+    'progress_message': '{progress:.0%} of target reached',
 }
