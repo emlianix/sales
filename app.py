@@ -1,5 +1,4 @@
 import streamlit as st
-
 from calculator import (
     TARGET,
     calc_foreign_comm,
@@ -9,6 +8,17 @@ from calculator import (
 )
 from parse_receipts import parse_receipts
 from translations import en, ru
+
+st.markdown(
+    """
+    <style>
+    .stMarkdown p {
+        font-size: 18px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
 # Language selection
 LANGUAGES = {
@@ -94,7 +104,7 @@ if submitted:
 
                 st.write(f'💲 {text['total_am']} ${total_sum}')
                 st.write(f'💲 {text['total_comm']} ${total_comm}')
-                st.write(f'💲 {text['need']} ${TARGET - total_sum} ❗')
+                st.write(f'**💲 {text['need']} ${TARGET - total_sum} ❗**')
 
         # Foreign commission
         if receipts_f:
