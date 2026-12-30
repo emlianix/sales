@@ -12,8 +12,35 @@ from translations import en, ru
 st.markdown(
     """
     <style>
+    /* Printed text */
     .stMarkdown p {
         font-size: 18px;
+    }
+
+    /* Text input fields */
+    .stTextInput input {
+        font-size: 16px;
+    }
+
+    /* Dropdown menu */
+    .stSelectbox div[data-baseweb="select"] {
+        font-size: 16px;
+    }
+
+    /* Checkbox labels */
+    .stCheckbox label p {
+        font-size: 16px;
+    }
+
+    /* Form submit button */
+    .stFormSubmitButton button {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* General buttons */
+    .stButton button {
+        font-size: 16px;
     }
     </style>
     """,
@@ -105,7 +132,14 @@ if submitted:
                 st.write(f'💲 {text['total_am']} ${total_sum}')
                 st.write(f'💲 {text['total_comm']} ${total_comm}')
                 st.write(f'**💲 {text['need']} ${TARGET - total_sum} ❗**')
-
+            
+            progress = min(total_sum / TARGET, 1.0)
+            st.progress(progress)
+            if total_sum >= TARGET:
+                st.success(text['target_reached'])
+            else:
+                st.info(f"{progress:.0%} of target reached")
+                
         # Foreign commission
         if receipts_f:
             total_sum_f = sum(receipts_f)
