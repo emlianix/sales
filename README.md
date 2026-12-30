@@ -55,13 +55,13 @@ sales-commission-calculator/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/sales-commission-calculator.git
+git clone https://github.com/emlianix/sales.git
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd sales-commission-calculator
+cd sales
 ```
 
 **3. Create and activate a virtual environment**
