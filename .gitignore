@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 .directory/
 .directory
+graphics/.nomedia
 *.pyc
 # Default ignored files
 /shelf/
