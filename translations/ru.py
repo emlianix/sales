@@ -16,5 +16,4 @@ TEXT = {
     'need': 'Не хватает до таргета:',
     'target_reached': 'Таргет сделан!',
     'progress': 'Прогресс',
-    'progress_message': 'Выполнено {progress:.0%} от таргета',
 }

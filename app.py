@@ -134,8 +134,6 @@ if submitted:
                         f'${receipt} → {text['comm']} ${comm}'
                     )
 
-                st.write(f'💲 **{text['need']} ${TARGET - total_sum} ❗**')
-
             # Financial metrics
             with st.container(border=True):
                 col1, col2 = st.columns(2)
@@ -158,7 +156,7 @@ if submitted:
                             text['total_comm'],
                             f'${total_comm}'
                         )
-
+            # Progress bar
             progress = min(total_sum / TARGET, 1.0)
             with st.container(border=True):
                 st.markdown(f'{text['progress']}: **{progress:.0%}**')
@@ -167,7 +165,7 @@ if submitted:
                 if total_sum >= TARGET:
                     st.success(text['target_reached'])
                 else:
-                    st.caption(text['progress_message'].format(progress=progress))
+                    st.write(f'💲 **{text['need']} ${TARGET - total_sum} ❗**')
                 
         # Foreign commission
         if receipts_f:
